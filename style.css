@@ -1,0 +1,161 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+margin: 0;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+background: #f3efef;
+}
+
+/* Center content wrapper */
+.container {
+    width: 85%;
+    margin: auto;
+    padding: 20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: #faf8f8;
+    text-align: center;
+    padding: 20px;
+}
+
+header img {
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* =========================
+   NAVIGATION (BUTTON STYLE)
+========================= */
+
+nav {
+    background: #f9f9fa;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #2e7d32;
+    transform: scale(1.05);
+}
+
+/* =========================
+   DOG CARDS / IMAGES (PAGES)
+========================= */
+
+.dog-card {
+    background: #686666;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Used in ALL dog pages */
+.dog-image {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+    border-radius: 10px;
+}
+
+/* =========================
+   INDEX GALLERY (MULTI IMAGES)
+========================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Same style but smaller grid images */
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #696868;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+/* =========================
+   FADE SLIDER
+========================= */
+
+.fade-slider {
+position: relative;
+width: 900px;
+height: 600px;
+margin-top: 80px;
+overflow: hidden;
+border-radius: 10px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* SLIDES */
+.slide {
+position: absolute;
+inset: 0;              /* 🔥 IMPORTANT: forces full fit (top/right/bottom/left = 0) */
+width: 100%;
+height: 100%;
+display: block;        /* removes inline image shifting */
+object-fit: center;
+object-position: center;
+opacity: 0;
+animation: fadeEffect 9s infinite;
+}
+
+/* delays */
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 3s; }
+.slide:nth-child(3) { animation-delay: 6s; }
+.slide:nth-child(4) { animation-delay: 9s; }
+
+/* fade animation */
+@keyframes fadeEffect {
+0% { opacity: 0; }
+20% { opacity: 1; }
+50% { opacity: 1; }
+70% { opacity: 0; }
+100% { opacity: 0; }
+}
